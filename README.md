@@ -15,6 +15,12 @@
 
 ---
 
+<p align="center">
+  <img src="assets/demo.gif" alt="FocusLens Presentation Demo" width="640">
+</p>
+
+---
+
 A **non-intrusive, real-time focus analysis system** that uses a standard webcam to monitor facial biomarkers, quantify attention levels, and discover focus patterns across study sessions — powered by MediaPipe Face Mesh, Random Forest regression, and LSTM temporal modelling.
 
 ## ✨ Features
