@@ -1,0 +1,16 @@
+{
+  "session_id": "20260412_234052",
+  "session_start_ts": 1776017452.2610712,
+  "session_end_ts": 1776017529.0630565,
+  "session_duration_min": 1.2800330877304078,
+  "window_count": 1,
+  "avg_focus_score": 72.66800595238094,
+  "avg_focus_score_smooth": 73.02291534394723,
+  "peak_focus_score": 72.66800595238094,
+  "peak_focus_window_start_ts": 1776017454.367299,
+  "decline_onset_min": NaN,
+  "break_count": 0,
+  "stable_window_ratio": 1.0,
+  "self_report_focus": 4,
+  "session_summary_path": "D:\\Projects\\Fatigue_Detection\\phase1\\data\\reports\\session_20260412_234052.json"
+}

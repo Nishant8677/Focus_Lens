@@ -1,0 +1,14 @@
+{
+  "session_id": "20260414_112429",
+  "calibration_minutes": 2,
+  "mean_ear": 0.282828152154346,
+  "std_ear": 0.04139340664261063,
+  "mean_blink_duration": 3.0,
+  "std_blink_duration": 1.2649110640673518,
+  "mean_perclos": 0.02763259744403033,
+  "std_perclos": 0.02472039281127272,
+  "mean_pitch_variation": 23.25264235174196,
+  "std_pitch_variation": 82.07826448235569,
+  "sample_count": 875,
+  "created_at_ts": 1776146198.1289668
+}

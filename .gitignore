@@ -1,0 +1,31 @@
+# ── Python ──────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# ── Virtual Environment ─────────────────────────
+fatigue_env/
+venv/
+.env/
+env/
+
+# ── IDE ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Model Artifacts (large binary files) ────────
+# Uncomment the lines below if you don't want to
+# track trained models in git (recommended for
+# repos with many retraining cycles):
+# phase1/data/model.pkl
+# phase1/data/lstm_model.pth

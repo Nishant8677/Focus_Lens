@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusLens — Research Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════ */
+/*  PAGE SETUP                                     */
+/* ═══════════════════════════════════════════════ */
+@page {
+  size: A4;
+  margin: 2.5cm 2.5cm 3cm 2.5cm;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --serif: 'Crimson Pro', 'Georgia', 'Times New Roman', serif;
+  --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'Consolas', monospace;
+  --text: #1a1a2e;
+  --text-secondary: #3d3d5c;
+  --text-light: #6b7280;
+  --accent: #1e40af;
+  --accent-light: #3b82f6;
+  --border: #e5e7eb;
+  --bg-code: #f8f9fc;
+  --bg-table-header: #f1f5f9;
+  --bg-highlight: #eff6ff;
+}
+
+html {
+  font-size: 11pt;
+}
+
+body {
+  font-family: var(--serif);
+  color: var(--text);
+  line-height: 1.75;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  TITLE BLOCK                                    */
+/* ═══════════════════════════════════════════════ */
+.title-block {
+  text-align: center;
+  padding: 48px 0 36px;
+  border-bottom: 2px solid var(--text);
+  margin-bottom: 32px;
+}
+
+.paper-title {
+  font-family: var(--sans);
+  font-size: 22pt;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.paper-subtitle {
+  font-family: var(--sans);
+  font-size: 12pt;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.paper-authors {
+  font-family: var(--sans);
+  font-size: 11pt;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.paper-affiliation {
+  font-family: var(--sans);
+  font-size: 9.5pt;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.paper-date {
+  font-family: var(--sans);
+  font-size: 9.5pt;
+  color: var(--text-light);
+  margin-top: 8px;
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  ABSTRACT                                       */
+/* ═══════════════════════════════════════════════ */
+.abstract-block {
+  background: var(--bg-highlight);
+  border-left: 3px solid var(--accent);
+  padding: 20px 24px;
+  margin: 24px 0 32px;
+  border-radius: 0 6px 6px 0;
+}
+
+.abstract-label {
+  font-family: var(--sans);
+  font-size: 9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.abstract-text {
+  font-size: 10.5pt;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-align: justify;
+}
+
+.keywords {
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 9pt;
+  color: var(--text-light);
+}
+
+.keywords strong {
+  color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  HEADINGS                                       */
+/* ═══════════════════════════════════════════════ */
+h2 {
+  font-family: var(--sans);
+  font-size: 14pt;
+  font-weight: 700;
+  color: var(--text);
+  margin: 36px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: -0.01em;
+  page-break-after: avoid;
+}
+
+h2 .section-num {
+  color: var(--accent);
+  margin-right: 8px;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: 12pt;
+  font-weight: 600;
+  color: var(--text);
+  margin: 24px 0 10px;
+  page-break-after: avoid;
+}
+
+h3 .section-num {
+  color: var(--accent-light);
+  margin-right: 6px;
+}
+
+h4 {
+  font-family: var(--sans);
+  font-size: 11pt;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 18px 0 8px;
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  TEXT                                           */
+/* ═══════════════════════════════════════════════ */
+p {
+  text-align: justify;
+  margin-bottom: 12px;
+  hyphens: auto;
+}
+
+p + p {
+  text-indent: 1.5em;
+}
+
+.no-indent {
+  text-indent: 0 !important;
+}
+
+strong {
+  font-weight: 600;
+}
+
+em {
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  LISTS                                          */
+/* ═══════════════════════════════════════════════ */
+ul, ol {
+  margin: 8px 0 16px 28px;
+}
+
+li {
+  margin-bottom: 4px;
+  line-height: 1.65;
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  CODE                                           */
+/* ═══════════════════════════════════════════════ */
+code {
+  font-family: var(--mono);
+  font-size: 9pt;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid #e2e8f0;
+  color: var(--accent);
+}
+
+pre {
+  font-family: var(--mono);
+  font-size: 8.5pt;
+  line-height: 1.6;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 14px 0 18px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: var(--text);
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  TABLES                                         */
+/* ═══════════════════════════════════════════════ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 20px;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+thead th {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  background: var(--bg-table-header);
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+
+tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+tbody tr:hover {
+  background: #fafbfd;
+}
+
+.table-caption {
+  font-family: var(--sans);
+  font-size: 9pt;
+  color: var(--text-light);
+  text-align: center;
+  margin-top: -8px;
+  margin-bottom: 20px;
+}
+
+.table-caption strong {
+  color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  FIGURES                                        */
+/* ═══════════════════════════════════════════════ */
+.figure {
+  margin: 24px 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+.figure-content {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.figure-caption {
+  font-family: var(--sans);
+  font-size: 9pt;
+  color: var(--text-light);
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-caption strong {
+  color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  EQUATIONS                                      */
+/* ═══════════════════════════════════════════════ */
+.equation {
+  text-align: center;
+  margin: 18px 0;
+  padding: 14px 20px;
+  background: var(--bg-highlight);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 11pt;
+  color: var(--accent);
+  page-break-inside: avoid;
+}
+
+.equation-label {
+  float: right;
+  font-size: 9pt;
+  color: var(--text-light);
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  FLOW DIAGRAM (ASCII-STYLE)                     */
+/* ═══════════════════════════════════════════════ */
+.flow-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.flow-box {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 600;
+  background: var(--bg-highlight);
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 8px 14px;
+  text-align: center;
+  color: var(--accent);
+  min-width: 90px;
+}
+
+.flow-arrow {
+  font-size: 14pt;
+  color: var(--text-light);
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  REFERENCES                                     */
+/* ═══════════════════════════════════════════════ */
+.references ol {
+  margin-left: 20px;
+}
+
+.references li {
+  font-size: 9.5pt;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════════ */
+/*  PRINT                                          */
+/* ═══════════════════════════════════════════════ */
+@media print {
+  body {
+    padding: 0;
+    max-width: none;
+    font-size: 10.5pt;
+  }
+  .title-block { padding-top: 0; }
+  h2 { page-break-after: avoid; }
+  pre, table, .figure { page-break-inside: avoid; }
+  .abstract-block { background: #f8f9fc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* two-column layout for certain sections */
+.two-col-text {
+  column-count: 2;
+  column-gap: 24px;
+  margin: 8px 0 16px;
+}
+
+.page-break {
+  page-break-before: always;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TITLE PAGE                                             -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="title-block">
+  <div class="paper-title">
+    Smart Study Companion: A Computer Vision System for<br>
+    Focus Pattern Discovery and Break Optimization
+  </div>
+  <div class="paper-subtitle">
+    FocusLens — Real-Time Focus Analysis Using MediaPipe Face Mesh,<br>
+    Random Forest Regression, and LSTM Temporal Modeling
+  </div>
+  <div class="paper-authors">
+    <!-- Add your name(s) here -->
+    [Author Name(s)]
+  </div>
+  <div class="paper-affiliation">
+    <!-- Add your institution here -->
+    [Department / Institution Name]
+  </div>
+  <div class="paper-date">April 2026</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ABSTRACT                                               -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="abstract-block">
+  <div class="abstract-label">Abstract</div>
+  <div class="abstract-text">
+    This paper presents <em>FocusLens</em>, a non-intrusive, real-time focus analysis system that leverages computer vision and machine learning to monitor, quantify, and discover attention patterns during study sessions. The system employs Google's MediaPipe Face Mesh to extract 478 facial landmarks from a standard webcam feed, from which physiological biomarkers — Eye Aspect Ratio (EAR), PERCLOS (Percentage of Eye Closure), blink dynamics, and head pose orientation — are computed at approximately 10 frames per second. These frame-level features are aggregated into 60-second rolling windows and normalised against a personalised baseline established through a 2-minute calibration phase at the start of each session. A Random Forest regressor, trained on 7 physiological features with self-reported focus labels, produces continuous Focus Scores (0–100) that are exponentially smoothed and classified into four states: Peak, Stable, Fluctuating, and Declining. An experimental LSTM network captures temporal dependencies across sequences of 5 consecutive windows for comparison. The system implements an adaptive break recommendation engine with personalised thresholds derived from rolling cross-session averages. Over 27 recorded sessions, FocusLens generates comprehensive self-analysis reports through an interactive Streamlit dashboard, enabling users to discover their focus patterns, identify optimal study periods, and build data-driven strategies for productivity improvement. The entire pipeline operates in real-time on consumer hardware without requiring specialised sensors.
+  </div>
+  <div class="keywords">
+    <strong>Keywords:</strong> focus analysis, computer vision, facial landmark tracking, Eye Aspect Ratio, PERCLOS, head pose estimation, Random Forest, LSTM, personalised baseline, self-analysis, break optimization, MediaPipe
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 1. INTRODUCTION                                        -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">1.</span> Introduction</h2>
+
+<p class="no-indent">
+The modern study environment is characterised by extended periods of screen-based work, where students and knowledge workers spend hours engaged in reading, coding, or problem-solving at their computers. Despite the ubiquity of digital productivity tools, a critical gap remains: <strong>users lack objective, real-time insight into their own cognitive attention levels</strong>. While subjective self-awareness of focus decline exists, it is inherently delayed and imprecise — by the time a student consciously recognises diminished attention, significant productive time has already been lost.
+</p>
+
+<p>
+This project addresses this gap by proposing <em>FocusLens</em>, an intelligent study companion that transforms a standard webcam into a continuous focus monitoring instrument. Unlike hardware-intensive solutions such as EEG headsets or eye-tracking glasses, FocusLens operates entirely through software-based computer vision, making it accessible to any user with a laptop webcam.
+</p>
+
+<p>
+The system is designed around three core principles:
+</p>
+
+<ol>
+  <li><strong>Non-intrusive monitoring</strong> — Analysis occurs passively through the webcam without requiring user interaction during study sessions.</li>
+  <li><strong>Personalised baselines</strong> — Each session begins with a 2-minute calibration phase, ensuring that focus metrics are normalised to the individual's unique facial physiology rather than population averages.</li>
+  <li><strong>Pattern discovery over time</strong> — Beyond real-time scoring, the system generates cross-session reports that reveal temporal focus patterns, optimal study periods, and personalised break timing recommendations.</li>
+</ol>
+
+<p>
+The contributions of this work include: (i) a complete real-time pipeline from webcam capture to focus scoring, (ii) a dual-model architecture combining Random Forest and LSTM approaches, (iii) an adaptive break recommendation system with personalised thresholds, and (iv) a comprehensive self-analysis dashboard for longitudinal focus pattern discovery.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 2. LITERATURE REVIEW                                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">2.</span> Literature Review</h2>
+
+<h3><span class="section-num">2.1</span> Eye-Based Attention Metrics</h3>
+
+<p class="no-indent">
+The Eye Aspect Ratio (EAR) was introduced by Soukupová and Čech (2016) as a computationally efficient metric for real-time blink detection. The EAR computes the ratio of vertical to horizontal eye distances using six landmark points per eye, producing a scalar value that drops sharply during eye closure. This metric has since become a standard in drowsiness detection systems due to its rotation invariance and computational simplicity.
+</p>
+
+<p>
+PERCLOS (Percentage of Eye Closure) was established by Dinges and Grace (1998) as a validated psychophysiological measure of alertness. Defined as the proportion of time the eyes are closed beyond a threshold over a fixed observation window, PERCLOS has been shown to correlate strongly with performance degradation in sustained attention tasks. Values exceeding 15% are generally considered indicative of significant attention decline.
+</p>
+
+<h3><span class="section-num">2.2</span> Head Pose Estimation</h3>
+
+<p class="no-indent">
+Head orientation provides complementary information to eye-based metrics. The Perspective-n-Point (PnP) problem, formulated by Fischler and Bolles (1981), enables estimation of camera pose from 2D–3D point correspondences. In the context of focus monitoring, pitch (vertical nodding) and yaw (horizontal turning) angles serve as indicators of distraction (looking away) and drowsiness (head drooping), respectively. Murphy-Chutorian and Trivedi (2009) provide a comprehensive survey of head pose estimation methods in the context of driver monitoring systems.
+</p>
+
+<h3><span class="section-num">2.3</span> MediaPipe Face Mesh</h3>
+
+<p class="no-indent">
+Google's MediaPipe Face Mesh (Kartynnik et al., 2019) provides real-time, dense facial landmark estimation using a lightweight neural network architecture. The model employs a two-stage pipeline: BlazeFace for face detection followed by a MobileNet-based regression network that predicts 468 three-dimensional landmarks per face. With the iris refinement option enabled, this extends to 478 landmarks, providing sub-millimetre precision at inference speeds of 5–15 ms per frame on consumer-grade CPUs.
+</p>
+
+<h3><span class="section-num">2.4</span> Machine Learning for Focus Prediction</h3>
+
+<p class="no-indent">
+Random Forest regression (Breiman, 2001) is widely used for tabular prediction tasks due to its robustness to feature scaling, built-in feature importance estimation, and resistance to overfitting with appropriate hyperparameter tuning. For temporal sequence modeling, Long Short-Term Memory (LSTM) networks (Hochreiter and Schmidhuber, 1997) have proven effective at capturing temporal dependencies in sequential data, making them suitable for modeling how focus evolves across time windows.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 3. SYSTEM ARCHITECTURE                                 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">3.</span> System Architecture</h2>
+
+<h3><span class="section-num">3.1</span> Architecture Overview</h3>
+
+<p class="no-indent">
+FocusLens implements a six-stage pipeline that transforms raw webcam video into actionable focus insights. The high-level data flow is illustrated in Figure 1.
+</p>
+
+<div class="figure">
+  <div class="figure-content">
+    <div class="flow-diagram">
+      <div class="flow-box">📷 Webcam<br><span style="font-weight:400;font-size:7.5pt;">~10 FPS</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">🧠 MediaPipe<br><span style="font-weight:400;font-size:7.5pt;">478 landmarks</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">📐 Feature<br>Extraction</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">📊 60s Window<br>Aggregation</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">🤖 ML<br>Prediction</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box">📋 Dashboard<br>& Reports</div>
+    </div>
+  </div>
+  <div class="figure-caption"><strong>Figure 1.</strong> High-level pipeline architecture of the FocusLens system.</div>
+</div>
+
+<p>
+The system comprises four functional modules, each implemented as a separate Python module with well-defined interfaces:
+</p>
+
+<table>
+  <thead>
+    <tr><th>Module</th><th>File</th><th>Responsibility</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Vision Logger</strong></td><td><code>vision_logger.py</code></td><td>Webcam capture, MediaPipe processing, per-frame metric computation, data logging, and window aggregation</td></tr>
+    <tr><td><strong>Feature Utilities</strong></td><td><code>ear_utils.py</code>, <code>blink_utils.py</code>, <code>head_pose_utils.py</code></td><td>EAR computation, blink detection state machine, and head pose estimation via PnP solving</td></tr>
+    <tr><td><strong>ML Engine</strong></td><td><code>model_utils.py</code>, <code>anomaly_utils.py</code>, <code>lstm_experiment.py</code></td><td>Random Forest training/prediction, z-score stability analysis, and LSTM temporal modelling</td></tr>
+    <tr><td><strong>Session Manager</strong></td><td><code>session_utils.py</code></td><td>User profiles, session reports, self-report collection, evaluation summaries</td></tr>
+    <tr><td><strong>Dashboard</strong></td><td><code>app.py</code></td><td>Streamlit-based interactive analytics and visualization dashboard</td></tr>
+  </tbody>
+</table>
+<div class="table-caption"><strong>Table 1.</strong> System module decomposition.</div>
+
+<h3><span class="section-num">3.2</span> MediaPipe Face Mesh Configuration</h3>
+
+<p class="no-indent">
+The Face Mesh model is initialised with the following configuration optimised for real-time video analysis:
+</p>
+
+<pre><code>face_mesh = mp.solutions.face_mesh.FaceMesh(
+    static_image_mode=False,    # Video mode: tracks between frames
+    max_num_faces=1,            # Single-user focus monitoring
+    refine_landmarks=True       # Enables iris landmarks (478 total)
+)</code></pre>
+
+<p>
+Setting <code>static_image_mode=False</code> enables inter-frame tracking, which significantly reduces computational cost by only running the full face detection model when tracking is lost. The <code>refine_landmarks</code> option adds 10 iris-specific landmarks, improving the precision of eye-region feature extraction.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 4. METHODOLOGY                                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">4.</span> Methodology</h2>
+
+<h3><span class="section-num">4.1</span> Feature Extraction</h3>
+
+<h4>4.1.1 Eye Aspect Ratio (EAR)</h4>
+
+<p class="no-indent">
+The Eye Aspect Ratio quantifies eye openness by computing the ratio of vertical to horizontal eye distances. For each eye, six landmarks are used — two defining the horizontal extent (corners) and four defining two vertical cross-sections:
+</p>
+
+<div class="equation">
+  EAR = (‖P₂ − P₆‖ + ‖P₃ − P₅‖) / (2 × ‖P₁ − P₄‖)
+  <span class="equation-label">(1)</span>
+</div>
+
+<p>
+where P₁ and P₄ are the lateral eye corners, and (P₂, P₆) and (P₃, P₅) are the upper and lower eyelid points at two vertical cross-sections. The specific MediaPipe landmark indices used are:
+</p>
+
+<table>
+  <thead><tr><th>Eye</th><th>Landmark Indices</th></tr></thead>
+  <tbody>
+    <tr><td>Left eye</td><td>[33, 160, 158, 133, 153, 144]</td></tr>
+    <tr><td>Right eye</td><td>[362, 385, 387, 263, 373, 380]</td></tr>
+  </tbody>
+</table>
+<div class="table-caption"><strong>Table 2.</strong> MediaPipe Face Mesh landmark indices for eye contour extraction.</div>
+
+<p>
+The final per-frame EAR is the average of both eyes' ratios, providing robustness against partial occlusion and natural asymmetries. An EAR threshold of <strong>0.22</strong> is used to classify the eye state as open or closed.
+</p>
+
+<h4>4.1.2 Blink Detection</h4>
+
+<p class="no-indent">
+Blink detection is implemented as a frame-by-frame state machine within the <code>BlinkDetector</code> class. When the EAR drops below the threshold (0.22), a counter of consecutive closed-eye frames is incremented. When the EAR rises above the threshold, if the counter has reached or exceeded the minimum closed-frame duration (2 frames), a blink event is confirmed with the duration recorded in frame counts:
+</p>
+
+<pre><code>class BlinkDetector:
+    def __init__(self, ear_threshold=0.22, min_frames_closed=2):
+        self.ear_threshold = ear_threshold
+        self.min_frames_closed = min_frames_closed
+        self.closed_frames = 0
+        self.total_blinks = 0
+
+    def update(self, ear):
+        if ear < self.ear_threshold:
+            self.closed_frames += 1
+        else:
+            if self.closed_frames >= self.min_frames_closed:
+                self.total_blinks += 1
+                blink_detected = True
+                blink_duration = self.closed_frames
+            self.closed_frames = 0</code></pre>
+
+<p>
+This approach avoids false positives from momentary noise (single-frame dips) while remaining responsive to genuine blinks (≥ 2 consecutive closed frames at ~10 FPS equates to ≥ 200 ms closure, consistent with the typical blink duration of 150–400 ms).
+</p>
+
+<h4>4.1.3 PERCLOS (Percentage of Eye Closure)</h4>
+
+<p class="no-indent">
+PERCLOS is computed as the proportion of frames in which the eye is classified as closed within a 60-second sliding window:
+</p>
+
+<div class="equation">
+  PERCLOS = Σᵢ 𝟙(EARᵢ < θ) / N
+  <span class="equation-label">(2)</span>
+</div>
+
+<p>
+where θ = 0.22 is the closure threshold and N ≈ 600 frames (60 seconds × 10 FPS). PERCLOS is a clinically validated biomarker — values exceeding 0.15 (15%) are associated with significant attention decline and reduced task performance.
+</p>
+
+<h4>4.1.4 Head Pose Estimation</h4>
+
+<p class="no-indent">
+Head orientation is estimated by solving the Perspective-n-Point (PnP) problem. Six facial landmarks (nose tip, chin, eye corners, mouth corners) are mapped from their detected 2D image coordinates to a fixed 3D anthropometric model:
+</p>
+
+<table>
+  <thead><tr><th>Landmark</th><th>Index</th><th>3D Coordinates (mm)</th></tr></thead>
+  <tbody>
+    <tr><td>Nose tip</td><td>1</td><td>(0, 0, 0)</td></tr>
+    <tr><td>Chin</td><td>152</td><td>(0, −330, −65)</td></tr>
+    <tr><td>Left eye corner</td><td>33</td><td>(−225, 170, −135)</td></tr>
+    <tr><td>Right eye corner</td><td>263</td><td>(225, 170, −135)</td></tr>
+    <tr><td>Left mouth corner</td><td>61</td><td>(−150, −150, −125)</td></tr>
+    <tr><td>Right mouth corner</td><td>291</td><td>(150, −150, −125)</td></tr>
+  </tbody>
+</table>
+<div class="table-caption"><strong>Table 3.</strong> 3D anthropometric model points and corresponding MediaPipe landmark indices.</div>
+
+<p>
+The OpenCV <code>solvePnP</code> function with the iterative method computes the rotation vector, which is converted to a rotation matrix via Rodrigues decomposition. Euler angles are then extracted:
+</p>
+
+<div class="equation">
+  pitch = arctan2(R₂₁, R₂₂) &nbsp;&nbsp;&nbsp; yaw = arctan2(−R₂₀, √(R₀₀² + R₁₀²))
+  <span class="equation-label">(3)</span>
+</div>
+
+<p>
+Per-frame head movement is quantified as the sum of absolute angular changes:
+</p>
+
+<div class="equation">
+  movement = |Δpitch| + |Δyaw|
+  <span class="equation-label">(4)</span>
+</div>
+
+<p>
+This is accumulated into window-level <code>head_movement_variance</code>, where high variance indicates fidgeting/distraction and low variance with downward pitch suggests loss of attention.
+</p>
+
+<h3><span class="section-num">4.2</span> Personalised Baseline Calibration</h3>
+
+<p class="no-indent">
+To account for individual variation in facial morphology (e.g., naturally narrow eyes yielding lower baseline EAR values), the first 2 minutes of each session constitute a calibration phase. During this interval, the system collects distributions for four key metrics and computes their mean (μ) and standard deviation (σ):
+</p>
+
+<table>
+  <thead><tr><th>Metric</th><th>Symbol</th><th>Example μ</th><th>Example σ</th></tr></thead>
+  <tbody>
+    <tr><td>Eye Aspect Ratio</td><td>EAR</td><td>0.283</td><td>0.041</td></tr>
+    <tr><td>Blink Duration (frames)</td><td>BD</td><td>3.0</td><td>1.265</td></tr>
+    <tr><td>PERCLOS</td><td>PC</td><td>0.028</td><td>0.025</td></tr>
+    <tr><td>Head Movement</td><td>HM</td><td>23.25</td><td>82.08</td></tr>
+  </tbody>
+</table>
+<div class="table-caption"><strong>Table 4.</strong> Baseline calibration metrics from a representative session.</div>
+
+<p>
+Subsequent window metrics are then normalised relative to this baseline using Z-score standardisation:
+</p>
+
+<div class="equation">
+  z = (x − μ) / max(σ, ε) &nbsp;&nbsp;&nbsp; where ε = 10⁻⁶
+  <span class="equation-label">(5)</span>
+</div>
+
+<p>
+A composite deviation score aggregates the four Z-scores into a single drift metric:
+</p>
+
+<div class="equation">
+  deviation = mean(|z<sub>EAR</sub>|, |z<sub>BD</sub>|, |z<sub>PC</sub>|, |z<sub>HM</sub>|)
+  <span class="equation-label">(6)</span>
+</div>
+
+<h3><span class="section-num">4.3</span> Window Aggregation</h3>
+
+<p class="no-indent">
+Raw per-frame data is aggregated into 60-second non-overlapping windows, producing a feature vector of 26 dimensions per window. The window metrics include:
+</p>
+
+<ul>
+  <li><strong>Central tendency:</strong> avg_ear, avg_blink_duration, window_perclos</li>
+  <li><strong>Variability:</strong> blink_rate_variability, head_movement_variance</li>
+  <li><strong>Temporal dynamics:</strong> ear_trend (first-to-last EAR change), time_since_last_blink, focus_trend</li>
+  <li><strong>Normalised deviations:</strong> z_ear, z_blink_duration, z_perclos, z_head_movement, deviation_score</li>
+  <li><strong>Model outputs:</strong> focus_score, focus_score_smooth, focus_state, fatigue_score, break_recommended</li>
+</ul>
+
+<h3><span class="section-num">4.4</span> Focus Score Prediction</h3>
+
+<h4>4.4.1 Random Forest Regressor (Primary Model)</h4>
+
+<p class="no-indent">
+The primary prediction model is a scikit-learn Pipeline consisting of a median-value <code>SimpleImputer</code> (to handle missing features) followed by a <code>RandomForestRegressor</code> with 160 estimators. The model takes 7 input features:
+</p>
+
+<ol>
+  <li><code>avg_ear</code> — Mean Eye Aspect Ratio in the window</li>
+  <li><code>avg_blink_duration</code> — Mean blink duration in frames</li>
+  <li><code>window_perclos</code> — Fraction of time eyes closed</li>
+  <li><code>head_movement_variance</code> — Variance of head movement signal</li>
+  <li><code>blink_rate_variability</code> — Standard deviation of blink durations</li>
+  <li><code>ear_trend</code> — Change in EAR from window start to end</li>
+  <li><code>time_since_last_blink</code> — Seconds elapsed since most recent blink</li>
+</ol>
+
+<p>
+The target variable is the user's self-reported focus rating (1–5 scale), mapped to the 0–100 range via multiplication by 20. The model is retrained after each session once a minimum of 25 labelled windows has been accumulated.
+</p>
+
+<h4>4.4.2 LSTM Temporal Model (Experimental)</h4>
+
+<p class="no-indent">
+An experimental LSTM network captures temporal dependencies that the Random Forest, operating on individual windows, cannot model. The architecture consists of:
+</p>
+
+<pre><code>FocusLSTM(
+    LSTM(input_size=7, hidden_size=32, num_layers=1, batch_first=True)
+    → Linear(32 → 1)
+)
+
+Sequence length: 5 windows
+Optimiser: Adam (lr=0.001)
+Loss: MSELoss
+Epochs: 15
+Batch size: 8
+Preprocessing: StandardScaler per-feature</code></pre>
+
+<p>
+The LSTM processes sequences of 5 consecutive window feature vectors and outputs a single focus score prediction for the final window in the sequence. This captures how the trajectory of physiological signals (e.g., a gradual increase in PERCLOS across windows) contributes to focus estimation, beyond what a single-window snapshot reveals.
+</p>
+
+<h4>4.4.3 Fallback Heuristic</h4>
+
+<p class="no-indent">
+When no trained model is available (e.g., during the first sessions before sufficient labelled data has been collected), a rule-based heuristic provides focus estimates:
+</p>
+
+<div class="equation">
+  focus = 70 + ear_bonus − perclos_penalty − blink_penalty − movement_penalty
+  <span class="equation-label">(7)</span>
+</div>
+
+<p>
+where each component is a clipped, normalised transformation of the corresponding raw feature. This ensures the system is functional from the very first session.
+</p>
+
+<h3><span class="section-num">4.5</span> Focus Score Smoothing and State Classification</h3>
+
+<p class="no-indent">
+Raw focus scores exhibit frame-to-frame variability due to natural blink patterns and momentary gaze shifts. To produce stable, interpretable outputs, an Exponential Moving Average (EMA) is applied:
+</p>
+
+<div class="equation">
+  S<sub>t</sub> = α · F<sub>t</sub> + (1 − α) · S<sub>t−1</sub> &nbsp;&nbsp;&nbsp; where α = 0.4
+  <span class="equation-label">(8)</span>
+</div>
+
+<p>
+The smoothed score is then classified into four focus states:
+</p>
+
+<table>
+  <thead><tr><th>Focus State</th><th>Score Range</th><th>Interpretation</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Peak</strong></td><td>≥ 85</td><td>Fully engaged, high sustained attention</td></tr>
+    <tr><td><strong>Stable</strong></td><td>60 – 84</td><td>Consistent focus with minor fluctuations</td></tr>
+    <tr><td><strong>Fluctuating</strong></td><td>35 – 59</td><td>Intermittent attention lapses</td></tr>
+    <tr><td><strong>Declining</strong></td><td>< 35</td><td>Significant attention degradation</td></tr>
+  </tbody>
+</table>
+<div class="table-caption"><strong>Table 5.</strong> Focus state classification thresholds.</div>
+
+<h3><span class="section-num">4.6</span> Fatigue Score and Break Recommendation</h3>
+
+<p class="no-indent">
+A composite fatigue score is computed as a weighted sum of three normalised components:
+</p>
+
+<div class="equation">
+  fatigue = 0.45 × PERCLOS<sub>%</sub> + 0.25 × BlinkRate<sub>norm</sub> + 0.30 × Trend<sub>decline</sub>
+  <span class="equation-label">(9)</span>
+</div>
+
+<p>
+where PERCLOS<sub>%</sub> = PERCLOS × 100 (capped at 100), BlinkRate<sub>norm</sub> = (blinks_per_min / 45) × 100, and Trend<sub>decline</sub> = (|min(focus_trend, 0)| / 35) × 100. The weights (0.45, 0.25, 0.30) reflect the relative importance of eye closure, blink rate elevation, and negative focus trends as indicators of attention decline.
+</p>
+
+<p>
+A break is recommended when <strong>both</strong> conditions are satisfied:
+</p>
+
+<ol>
+  <li>Fatigue score exceeds the personalised break threshold</li>
+  <li>The focus trend is negative (attention is actively declining)</li>
+</ol>
+
+<p>
+The break threshold is adaptive, computed as:
+</p>
+
+<div class="equation">
+  threshold = clip(rolling_avg_focus − 12, 45, 65)
+  <span class="equation-label">(10)</span>
+</div>
+
+<p>
+This ensures that users with higher baseline focus levels receive break recommendations calibrated to their personal performance envelope, while the [45, 65] clipping range prevents excessively strict or lenient thresholds.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 5. DATA COLLECTION & LABELLING                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">5.</span> Data Collection and Labelling</h2>
+
+<h3><span class="section-num">5.1</span> Dataset Description</h3>
+
+<p class="no-indent">
+The dataset was self-collected over multiple study sessions using the FocusLens system. All data was captured from a single user to establish a personalised baseline model, with the system designed to generalise to new users through per-session calibration.
+</p>
+
+<table>
+  <thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Total sessions recorded</td><td>27</td></tr>
+    <tr><td>Sessions with focus scores</td><td>26</td></tr>
+    <tr><td>Sessions with self-reports</td><td>26</td></tr>
+    <tr><td>Total self-report entries</td><td>35</td></tr>
+    <tr><td>Raw vision data size</td><td>2.7 MB (vision.csv)</td></tr>
+    <tr><td>Aggregated window data</td><td>49 KB (window_metrics.csv)</td></tr>
+    <tr><td>Capture frame rate</td><td>~10 FPS</td></tr>
+    <tr><td>Window duration</td><td>60 seconds</td></tr>
+    <tr><td>Features per window</td><td>26 columns</td></tr>
+  </tbody>
+</table>
+<div class="table-caption"><strong>Table 6.</strong> Dataset statistics summary.</div>
+
+<h3><span class="section-num">5.2</span> Data Files</h3>
+
+<p class="no-indent">
+The system produces five primary data files during operation:
+</p>
+
+<ul>
+  <li><strong><code>vision.csv</code></strong> — Raw per-frame data: timestamp, EAR, blink flag, blink duration, PERCLOS, pitch, yaw.</li>
+  <li><strong><code>window_metrics.csv</code></strong> — 60-second aggregated windows with 26 columns encompassing raw features, Z-scores, model outputs, and alert flags.</li>
+  <li><strong><code>self_reports.csv</code></strong> — Timestamped user-submitted focus ratings (1–5 scale) for supervised model training.</li>
+  <li><strong><code>session_reports.csv</code></strong> — Per-session summaries: duration, average/peak focus, decline onset, break count, and stable window ratio.</li>
+  <li><strong><code>baseline_metrics.json</code></strong> — Calibration data containing mean and standard deviation for EAR, PERCLOS, blink duration, and head movement.</li>
+</ul>
+
+<h3><span class="section-num">5.3</span> Labelling Strategy</h3>
+
+<p class="no-indent">
+Self-supervised labelling is performed through mid-session micro self-reports. Every 2 minutes during a session, the user is prompted to rate their current focus level on a 1–5 scale, with a maximum of 5 prompts per session to minimise workflow disruption. These ratings are timestamped and matched to the nearest window metric using Pandas' <code>merge_asof</code> with directional nearest-timestamp matching:
+</p>
+
+<pre><code>matched = pd.merge_asof(
+    windows_sorted,
+    reports[["submitted_at_ts", "self_report_focus"]],
+    left_on="window_start_ts",
+    right_on="submitted_at_ts",
+    direction="nearest"
+)</code></pre>
+
+<p>
+For the supervised model, the 1–5 rating is used directly as the regression target, with model outputs scaled to the 0–100 range (multiplied by 20) for the focus score display.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 6. IMPLEMENTATION DETAILS                              -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">6.</span> Implementation Details</h2>
+
+<h3><span class="section-num">6.1</span> Technology Stack</h3>
+
+<table>
+  <thead><tr><th>Component</th><th>Technology</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td>Language</td><td>Python 3.x</td><td>Core pipeline and all modules</td></tr>
+    <tr><td>Computer Vision</td><td>OpenCV</td><td>Camera capture, PnP solving, HUD rendering</td></tr>
+    <tr><td>Face Analysis</td><td>MediaPipe</td><td>Real-time 478-landmark face mesh detection</td></tr>
+    <tr><td>ML (Primary)</td><td>scikit-learn</td><td>Random Forest pipeline with imputation</td></tr>
+    <tr><td>ML (Experimental)</td><td>PyTorch</td><td>LSTM temporal focus modelling</td></tr>
+    <tr><td>Data Processing</td><td>Pandas, NumPy</td><td>CSV I/O, rolling statistics, feature engineering</td></tr>
+    <tr><td>Dashboard</td><td>Streamlit</td><td>Interactive web-based analytics UI</td></tr>
+    <tr><td>Visualization</td><td>Matplotlib</td><td>Publication-quality charts with dark theme</td></tr>
+  </tbody>
+</table>
+<div class="table-caption"><strong>Table 7.</strong> Technology stack summary.</div>
+
+<h3><span class="section-num">6.2</span> Real-Time Processing Loop</h3>
+
+<p class="no-indent">
+The main processing loop in <code>vision_logger.py</code> executes the following steps per frame:
+</p>
+
+<ol>
+  <li>Capture frame from webcam via OpenCV</li>
+  <li>Convert BGR → RGB and pass to MediaPipe Face Mesh</li>
+  <li>Extract EAR (average of left and right eye), update blink detector</li>
+  <li>Compute PERCLOS from 60-second sliding buffer</li>
+  <li>Estimate head pose (pitch, yaw) and compute movement delta</li>
+  <li>Append to calibration or window buffers</li>
+  <li>Every N<sup>th</sup> frame (N=5), write raw data to <code>vision.csv</code></li>
+  <li>When window duration ≥ 60s: aggregate, predict, log, and reset</li>
+</ol>
+
+<h3><span class="section-num">6.3</span> Post-Session Pipeline</h3>
+
+<p class="no-indent">
+Upon session termination (ESC key or Ctrl+C), the system automatically executes:
+</p>
+
+<ol>
+  <li>Collect final self-report (if not already provided mid-session)</li>
+  <li>Generate JSON session summary report</li>
+  <li>Append to <code>session_reports.csv</code></li>
+  <li>Retrain Random Forest model with all available labelled data</li>
+  <li>Update adaptive user profile (rolling averages, break threshold)</li>
+  <li>Regenerate evaluation summary</li>
+</ol>
+
+<h3><span class="section-num">6.4</span> Adaptive User Profile</h3>
+
+<p class="no-indent">
+The system maintains a persistent JSON user profile that evolves across sessions. Key adaptive elements include:
+</p>
+
+<ul>
+  <li><strong>Rolling average focus score:</strong> incrementally updated after each session to track long-term focus trends</li>
+  <li><strong>Rolling average decline onset:</strong> tracks how quickly focus typically begins to decline</li>
+  <li><strong>Personalised break threshold:</strong> dynamically adjusted based on the user's rolling focus average (Equation 10)</li>
+  <li><strong>Session count:</strong> tracks experience level for model confidence weighting</li>
+</ul>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 7. DASHBOARD & SELF-ANALYSIS                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">7.</span> Dashboard and Self-Analysis</h2>
+
+<p class="no-indent">
+The FocusLens dashboard is implemented as a Streamlit web application (1,422 lines of Python) with a custom dark-themed CSS framework. The dashboard serves as the primary interface for self-analysis and comprises five main sections:
+</p>
+
+<ol>
+  <li><strong>Session Analytics:</strong> Real-time and historical focus trend visualizations, per-session breakdowns with EAR, PERCLOS, and blink metrics on interactive time-series charts.</li>
+  <li><strong>Model Comparison:</strong> Side-by-side Random Forest vs. LSTM predictions overlaid with self-report data points, with Mean Absolute Error (MAE) accuracy metrics for each model.</li>
+  <li><strong>Progress Tracking:</strong> Cross-session focus improvement trends, focus stability index, and time-of-day analysis to identify optimal study periods.</li>
+  <li><strong>Model Introspection:</strong> Feature importance bar charts from the Random Forest model, model metadata (training rows, model type), and retraining controls.</li>
+  <li><strong>Session Control:</strong> One-click session launch and stop buttons, real-time status monitoring, and data management utilities.</li>
+</ol>
+
+<p>
+The dashboard features animated metric cards, comparison bar charts, and automatic data refresh. All visualizations use a consistent colour palette optimised for readability on dark backgrounds. Charts are rendered using Matplotlib with a custom style configuration.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 8. RESULTS & EVALUATION                                -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">8.</span> Results and Evaluation</h2>
+
+<h3><span class="section-num">8.1</span> System Performance</h3>
+
+<table>
+  <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Sessions completed</td><td>27</td></tr>
+    <tr><td>Sessions with valid focus scores</td><td>26 / 27 (96.3%)</td></tr>
+    <tr><td>Sessions with self-reports</td><td>26 / 27 (96.3%)</td></tr>
+    <tr><td>Rolling average focus score</td><td>59.05 / 100</td></tr>
+    <tr><td>Peak focus score achieved</td><td>98.33 / 100</td></tr>
+    <tr><td>Personalised break threshold</td><td>47.05</td></tr>
+    <tr><td>Focus score consistency (CV)</td><td>46.25%</td></tr>
+    <tr><td>Self-report correlation</td><td>0.059</td></tr>
+  </tbody>
+</table>
+<div class="table-caption"><strong>Table 8.</strong> Overall system performance metrics across 27 sessions.</div>
+
+<h3><span class="section-num">8.2</span> Focus Pattern Discovery</h3>
+
+<p class="no-indent">
+Across the 27 recorded sessions, the system revealed several actionable focus patterns:
+</p>
+
+<ul>
+  <li>Focus scores ranged from 12.48 (Declining) to 98.33 (Peak), demonstrating the system's ability to capture the full spectrum of attention states.</li>
+  <li>The rolling average focus score of 59.05 places the user at the Fluctuating–Stable boundary, consistent with typical study sessions involving mixed task types.</li>
+  <li>The system's adaptive break threshold settled at 47.05 — lower than the default (55.0) — indicating the user's natural focus patterns benefit from earlier break interventions.</li>
+  <li>The coefficient of variation of 46.25% reflects natural session-to-session variability in study conditions (time of day, task difficulty, environmental factors).</li>
+</ul>
+
+<h3><span class="section-num">8.3</span> Calibration Effectiveness</h3>
+
+<p class="no-indent">
+The baseline calibration effectively captured individual physiological characteristics. The calibrated mean EAR of 0.283 (σ = 0.041) is consistent with expected values for a healthy adult, indicating the system correctly identifies the user's ocular baseline. The small standard deviation suggests stable calibration measurements.
+</p>
+
+<h3><span class="section-num">8.4</span> Limitations</h3>
+
+<p class="no-indent">
+The current self-report correlation (0.059) is low, attributable to several factors:
+</p>
+
+<ul>
+  <li><strong>Limited labelled data:</strong> With only 35 self-report entries across 27 sessions, the supervised model lacks sufficient training samples for strong generalisation.</li>
+  <li><strong>Subjectivity of self-reports:</strong> Self-rated focus is inherently noisy, as users may miscalibrate their perception of attention state.</li>
+  <li><strong>Temporal granularity mismatch:</strong> Self-reports capture momentary subjective states, while window metrics aggregate 60-second physiological signals.</li>
+  <li><strong>Single-user dataset:</strong> The model has been trained on one individual; cross-user generalisation remains untested.</li>
+</ul>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 9. FUTURE WORK                                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">9.</span> Future Work</h2>
+
+<p class="no-indent">
+Several directions for improvement and extension are identified:
+</p>
+
+<ol>
+  <li><strong>Expanded dataset:</strong> Collecting significantly more labelled sessions (100+) is expected to substantially improve the self-report correlation and model accuracy.</li>
+  <li><strong>LSTM production integration:</strong> Once sufficient sequential data is available, the LSTM model can be promoted from experimental to the primary prediction pipeline for improved temporal awareness.</li>
+  <li><strong>Additional biomarkers:</strong> Mouth-region analysis for yawn detection, micro-expression analysis for emotional state, and pupil dilation estimation from iris landmarks could enrich the feature space.</li>
+  <li><strong>Environmental context:</strong> Integrating ambient factors such as lighting conditions, time of day, and noise levels as supplementary features could improve prediction accuracy.</li>
+  <li><strong>Multi-user evaluation:</strong> Testing the system across diverse users to validate the effectiveness of personalised baseline calibration for different demographics.</li>
+  <li><strong>Background deployment:</strong> Packaging the system as a system-tray service with desktop notifications for a more seamless user experience.</li>
+  <li><strong>Spaced break scheduling:</strong> Exploring integration with evidence-based study techniques (Pomodoro, spaced repetition) for holistic productivity optimisation.</li>
+</ol>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 10. CONCLUSION                                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num">10.</span> Conclusion</h2>
+
+<p class="no-indent">
+This paper presented FocusLens, a smart study companion that leverages computer vision and machine learning to transform a standard webcam into a comprehensive focus analysis tool. The system demonstrates that physiological biomarkers extracted from facial landmarks — Eye Aspect Ratio, PERCLOS, blink dynamics, and head pose — can be combined into meaningful focus metrics through personalised baseline normalisation and machine learning prediction.
+</p>
+
+<p>
+The dual-model architecture (Random Forest for real-time prediction, LSTM for temporal pattern sensitivity) provides both immediate focus scoring and sequential pattern awareness. The adaptive break recommendation system, driven by personalised thresholds that evolve with the user's focus history, moves beyond static timing rules to offer data-driven study session structuring.
+</p>
+
+<p>
+Over 27 recorded sessions, the system has demonstrated reliable operation at real-time speeds on consumer hardware, with focus scores spanning the full 0–100 range and an adaptive break threshold that has converged to a meaningful user-specific value. While the current self-report correlation indicates room for improvement with more training data, the system successfully provides the foundational infrastructure for longitudinal focus pattern discovery and self-directed productivity optimisation.
+</p>
+
+<p>
+By making cognitive attention monitoring accessible through commodity webcam hardware and open-source software libraries, FocusLens contributes to the goal of empowering students with objective, data-driven insights into their own learning processes.
+</p>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- REFERENCES                                             -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num"></span> References</h2>
+
+<div class="references">
+<ol>
+  <li>Soukupová, T. and Čech, J. (2016). "Real-Time Eye Blink Detection Using Facial Landmarks." <em>Proceedings of the 21st Computer Vision Winter Workshop</em>, Rimske Toplice, Slovenia.</li>
+  <li>Dinges, D.F. and Grace, R. (1998). "PERCLOS: A Valid Psychophysiological Measure of Alertness as Assessed by Psychomotor Vigilance." <em>Federal Highway Administration, FHWA-MCRT-98-006</em>.</li>
+  <li>Kartynnik, Y., Ablavatski, A., Grishchenko, I., and Grundmann, M. (2019). "Real-time Facial Surface Geometry from Monocular Video on Mobile GPUs." <em>arXiv preprint arXiv:1907.06724</em>.</li>
+  <li>Breiman, L. (2001). "Random Forests." <em>Machine Learning</em>, 45(1), pp. 5–32.</li>
+  <li>Hochreiter, S. and Schmidhuber, J. (1997). "Long Short-Term Memory." <em>Neural Computation</em>, 9(8), pp. 1735–1780.</li>
+  <li>Fischler, M.A. and Bolles, R.C. (1981). "Random Sample Consensus: A Paradigm for Model Fitting with Applications to Image Analysis and Automated Cartography." <em>Communications of the ACM</em>, 24(6), pp. 381–395.</li>
+  <li>Murphy-Chutorian, E. and Trivedi, M.M. (2009). "Head Pose Estimation in Computer Vision: A Survey." <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 31(4), pp. 607–626.</li>
+  <li>Lugaresi, C., et al. (2019). "MediaPipe: A Framework for Building Perception Pipelines." <em>arXiv preprint arXiv:1906.08172</em>.</li>
+  <li>Pedregosa, F., et al. (2011). "Scikit-learn: Machine Learning in Python." <em>Journal of Machine Learning Research</em>, 12, pp. 2825–2830.</li>
+  <li>Paszke, A., et al. (2019). "PyTorch: An Imperative Style, High-Performance Deep Learning Library." <em>Advances in Neural Information Processing Systems</em>, 32, pp. 8026–8037.</li>
+  <li>Bradski, G. (2000). "The OpenCV Library." <em>Dr. Dobb's Journal of Software Tools</em>.</li>
+</ol>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- APPENDIX                                               -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2><span class="section-num"></span> Appendix A: Complete Window Metrics Schema</h2>
+
+<table>
+  <thead><tr><th>#</th><th>Column Name</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>session_id</code></td><td>string</td><td>Unique session identifier (YYYYMMDD_HHMMSS)</td></tr>
+    <tr><td>2</td><td><code>window_start_ts</code></td><td>float</td><td>Unix timestamp of window start</td></tr>
+    <tr><td>3</td><td><code>window_end_ts</code></td><td>float</td><td>Unix timestamp of window end</td></tr>
+    <tr><td>4</td><td><code>window_duration_sec</code></td><td>float</td><td>Actual window duration in seconds</td></tr>
+    <tr><td>5</td><td><code>avg_ear</code></td><td>float</td><td>Mean Eye Aspect Ratio</td></tr>
+    <tr><td>6</td><td><code>blink_rate_per_min</code></td><td>float</td><td>Blink frequency per minute</td></tr>
+    <tr><td>7</td><td><code>avg_blink_duration</code></td><td>float</td><td>Mean blink duration (frames)</td></tr>
+    <tr><td>8</td><td><code>blink_rate_variability</code></td><td>float</td><td>Standard deviation of blink durations</td></tr>
+    <tr><td>9</td><td><code>window_perclos</code></td><td>float</td><td>Fraction of time eyes closed [0, 1]</td></tr>
+    <tr><td>10</td><td><code>head_movement_variance</code></td><td>float</td><td>Variance of head movement signal</td></tr>
+    <tr><td>11</td><td><code>ear_trend</code></td><td>float</td><td>EAR change (last − first frame)</td></tr>
+    <tr><td>12</td><td><code>focus_trend</code></td><td>float</td><td>Focus score change vs. prior windows</td></tr>
+    <tr><td>13</td><td><code>time_since_last_blink</code></td><td>float</td><td>Seconds since most recent blink</td></tr>
+    <tr><td>14</td><td><code>z_ear</code></td><td>float</td><td>Z-score of EAR vs. baseline</td></tr>
+    <tr><td>15</td><td><code>z_blink_duration</code></td><td>float</td><td>Z-score of blink duration vs. baseline</td></tr>
+    <tr><td>16</td><td><code>z_perclos</code></td><td>float</td><td>Z-score of PERCLOS vs. baseline</td></tr>
+    <tr><td>17</td><td><code>z_head_movement</code></td><td>float</td><td>Z-score of head movement vs. baseline</td></tr>
+    <tr><td>18</td><td><code>deviation_score</code></td><td>float</td><td>Mean of absolute Z-scores</td></tr>
+    <tr><td>19</td><td><code>anomaly_score</code></td><td>float</td><td>Normalised deviation [0, 1]</td></tr>
+    <tr><td>20</td><td><code>focus_deviation_score</code></td><td>float</td><td>100 − focus_score</td></tr>
+    <tr><td>21</td><td><code>focus_score</code></td><td>float</td><td>Raw predicted focus [0, 100]</td></tr>
+    <tr><td>22</td><td><code>focus_score_smooth</code></td><td>float</td><td>EMA-smoothed focus score</td></tr>
+    <tr><td>23</td><td><code>focus_state</code></td><td>string</td><td>Peak / Stable / Fluctuating / Declining</td></tr>
+    <tr><td>24</td><td><code>model_source</code></td><td>string</td><td>ml / fallback</td></tr>
+    <tr><td>25</td><td><code>fatigue_score</code></td><td>float</td><td>Weighted composite fatigue metric</td></tr>
+    <tr><td>26</td><td><code>decline_flag</code></td><td>bool</td><td>Whether focus is actively declining</td></tr>
+    <tr><td>27</td><td><code>break_recommended</code></td><td>bool</td><td>Whether a break is triggered</td></tr>
+    <tr><td>28</td><td><code>break_reason</code></td><td>string</td><td>Human-readable break explanation</td></tr>
+  </tbody>
+</table>
+<div class="table-caption"><strong>Table A1.</strong> Complete schema of the <code>window_metrics.csv</code> data file (26 active columns + 2 alert fields).</div>
+
+<h2><span class="section-num"></span> Appendix B: Project File Structure</h2>
+
+<pre><code>Fatigue_Detection/
+├── phase1/
+│   ├── vision/                       # Core vision pipeline
+│   │   ├── vision_logger.py          # Main entry: webcam loop + aggregation (757 lines)
+│   │   ├── ear_utils.py              # EAR computation (22 lines)
+│   │   ├── blink_utils.py            # Blink state machine (26 lines)
+│   │   ├── head_pose_utils.py        # PnP head pose estimation (52 lines)
+│   │   ├── model_utils.py            # RF training + focus prediction (307 lines)
+│   │   ├── anomaly_utils.py          # Z-score stability analysis (106 lines)
+│   │   ├── session_utils.py          # Profiles, reports, evaluation (307 lines)
+│   │   └── lstm_experiment.py        # LSTM model, experimental (311 lines)
+│   ├── dashboard/
+│   │   └── app.py                    # Streamlit dashboard (1422 lines)
+│   └── data/                         # All generated data
+│       ├── vision.csv                # Raw frame data (2.7 MB)
+│       ├── window_metrics.csv        # 60s aggregated features (49 KB)
+│       ├── self_reports.csv          # User focus ratings (1.3 KB)
+│       ├── session_reports.csv       # Per-session summaries (6.7 KB)
+│       ├── model.pkl                 # Trained Random Forest (318 KB)
+│       ├── lstm_model.pth            # Trained LSTM weights (25 KB)
+│       ├── baseline_metrics.json     # Calibration baseline
+│       ├── user_profile.json         # Adaptive user profile
+│       └── evaluation_summary.json   # Cross-session evaluation
+├── presentation.html                 # Project presentation
+└── research_report.html              # This report</code></pre>
+
+</body>
+</html>

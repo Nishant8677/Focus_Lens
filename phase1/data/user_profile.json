@@ -1,0 +1,10 @@
+{
+  "created_at_ts": 1776010431.4341986,
+  "sessions_completed": 27,
+  "reference_window_path": "D:\\Projects\\Fatigue_Detection\\phase1\\data\\reference_window_metrics.csv",
+  "rolling_avg_focus_score": 59.05226636335068,
+  "rolling_avg_decline_onset_min": 0.39925751830592304,
+  "personalized_break_threshold": 47.05226636335068,
+  "last_session_id": "20260414_112429",
+  "last_session_summary_path": "D:\\Projects\\Fatigue_Detection\\phase1\\data\\reports\\session_20260414_112429.json"
+}

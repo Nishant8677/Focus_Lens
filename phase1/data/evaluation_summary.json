@@ -1,0 +1,8 @@
+{
+  "sessions_recorded": 27,
+  "sessions_with_focus_scores": 26,
+  "sessions_with_self_reports": 26,
+  "avg_focus_score_consistency_std": 27.362406111083196,
+  "avg_focus_score_consistency_cv": 46.25172263000227,
+  "self_report_focus_correlation": 0.05887563141091452
+}
