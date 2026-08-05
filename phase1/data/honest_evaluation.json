@@ -1,0 +1,16 @@
+{
+  "labelled_windows": 154,
+  "sessions": 26,
+  "positives": 152,
+  "negatives": 2,
+  "majority_class_accuracy": 0.987,
+  "reported_accuracy_in_benchmark_report": 0.9767,
+  "reported_beats_baseline": false,
+  "window_level_correlations": {
+    "focus_score": -0.1519,
+    "focus_score_smooth": -0.1572,
+    "focus_trend": -0.0357
+  },
+  "session_level_correlation": 0.05887563141091452,
+  "note": "Supersedes the Evaluation Metrics table in benchmark_report.md."
+}
