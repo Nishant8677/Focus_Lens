@@ -74,7 +74,7 @@ Fatigue_Detection/
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/Fatigue_Detection.git
+git clone https://github.com/Nishant8677/Focus_Lens.git
 cd Fatigue_Detection
 
 # Create virtual environment
@@ -135,8 +135,22 @@ python phase1/vision/vision_logger.py evaluate         # Refresh evaluation summ
 - **Sequence:** 5 consecutive windows
 - **Purpose:** Captures temporal focus evolution patterns
 
-## 📖 Documentation
+## 📊 Benchmarks & Evaluation
 
+We rigorously evaluate system latency, computer vision extraction rates, and focus prediction metrics to ensure real-time performance.
+
+For comprehensive benchmark reports and system measurements, please view the [Benchmark Report](benchmark_report.md).
+- Evaluates CPU/Memory overhead using `psutil`.
+- Tracks Precision, Recall, F1 Score, and ROC-AUC.
+- Generates Confusion Matrix and Latency profiles.
+
+To run the benchmarking suite yourself:
+```bash
+python phase1/benchmark.py --frames 200
+python phase1/evaluation.py
+```
+
+## 📖 Documentation
 - **[Presentation](presentation.html)** — 19-slide interactive presentation
 - **[Research Report](research_report.html)** — Full academic-style project report
 

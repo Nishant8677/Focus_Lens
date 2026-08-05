@@ -5,5 +5,7 @@ pandas
 scikit-learn
 joblib
 matplotlib
+seaborn
 streamlit
 torch
+psutil

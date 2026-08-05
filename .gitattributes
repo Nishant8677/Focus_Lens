@@ -1,0 +1,6 @@
+* text=auto
+
+*.png binary
+*.pkl binary
+*.pth binary
+*.webp binary
