@@ -1,10 +1,29 @@
 import json
+import math
 import os
 import time
 from datetime import datetime
 
 import numpy as np
 import pandas as pd
+
+
+def _json_safe(payload):
+    """Replace non-finite floats with None so the result is valid JSON.
+
+    These summaries use NaN to mean "not measured" -- a session with no focus
+    decline has no decline_onset_min. json.dump writes that as a bare NaN
+    literal, which Python reads back but which is not JSON: JSON.parse, jq and
+    most non-Python parsers reject the file outright. null is the correct
+    encoding for an absent measurement.
+    """
+    if isinstance(payload, dict):
+        return {key: _json_safe(value) for key, value in payload.items()}
+    if isinstance(payload, (list, tuple)):
+        return [_json_safe(value) for value in payload]
+    if isinstance(payload, float) and not math.isfinite(payload):
+        return None
+    return payload
 
 
 SESSION_REPORT_COLUMNS = [
@@ -73,7 +92,7 @@ def load_or_init_profile(path, reference_path, default_break_threshold):
 def save_profile(path, profile):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as outfile:
-        json.dump(profile, outfile, indent=2)
+        json.dump(_json_safe(profile), outfile, indent=2, allow_nan=False)
 
 
 def get_personalized_break_threshold(profile, fallback):
@@ -194,7 +213,7 @@ def write_session_summary(summary, reports_dir):
     summary["session_summary_path"] = summary_path
 
     with open(summary_path, "w", encoding="utf-8") as outfile:
-        json.dump(summary, outfile, indent=2)
+        json.dump(_json_safe(summary), outfile, indent=2, allow_nan=False)
 
     return summary_path
 
@@ -297,7 +316,7 @@ def build_evaluation_summary(session_reports_csv, self_reports_csv):
 
 def write_evaluation_summary(path, evaluation):
     with open(path, "w", encoding="utf-8") as outfile:
-        json.dump(evaluation, outfile, indent=2)
+        json.dump(_json_safe(evaluation), outfile, indent=2, allow_nan=False)
 
 
 def load_json(path, default=None):

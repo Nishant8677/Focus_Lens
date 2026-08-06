@@ -8,7 +8,7 @@
   "avg_focus_score_smooth": 77.53223838927138,
   "peak_focus_score": 68.55119047619048,
   "peak_focus_window_start_ts": 1776017224.2948263,
-  "decline_onset_min": NaN,
+  "decline_onset_min": null,
   "break_count": 0,
   "stable_window_ratio": 1.0,
   "self_report_focus": 3,
