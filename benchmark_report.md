@@ -26,10 +26,11 @@
 >
 > They are genuine output of `phase1/evaluation.py`, but that script sets
 > `x_test` to the same frame the model was fitted on, so a RandomForest scores
-> near 1.0 by memorising it. The labels are also degenerate: binarising
-> `self_report_focus` at `>= 3` leaves **152 positives and 2 negatives** across
-> 154 windows, so always predicting "focused" scores **0.9870** — higher than
-> the 0.9767 below. The model is worse than a constant.
+> near 1.0 by memorising it. The labels are also degenerate: the 86 windows
+> scored here are **84 positives and 2 negatives**, so always predicting
+> "focused" scores 84/86 = **0.9767** — exactly the accuracy below. The model
+> does not beat a constant prediction; it reproduces one. Section 4's confusion
+> matrix shows why: the "Fatigued" prediction column is entirely zero.
 >
 > The defensible figure is the window-level correlation between `focus_score`
 > and self-reported focus: **−0.152**. There is no demonstrated signal. Run
@@ -37,7 +38,7 @@
 
 | Metric | Score | |
 |--------|-------|---|
-| Accuracy | 0.9767 | below the 0.9870 majority-class baseline |
+| Accuracy | 0.9767 | identical to the 84/86 majority-class baseline |
 | Precision | 0.9767 | equals the positive class rate |
 | Recall | 1.0000 | a constant "focused" prediction also scores 1.0000 |
 | F1 Score | 0.9882 | |

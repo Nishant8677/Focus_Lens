@@ -19,14 +19,32 @@ Reproduce with `python phase1/evaluate_honest.py`.
 ## Why the reported metrics are not usable
 
 **1. The binary task is degenerate.** Labels are binarised at `self_report_focus >= 3`.
-That yields **152 positives and 2 negatives** across 154 windows.
+That yields **152 positives and 2 negatives** across the 154 merged windows.
 
-> **A classifier that always predicts "focused" scores 98.7% accuracy and 100% recall
-> on this dataset.**
+`phase1/evaluation.py` does not score all 154. It drops rows the model features cannot
+be built from and scores **86 windows — 84 positives and 2 negatives**. The comparison
+has to be made on that frame, or it compares two different samples:
 
-The reported accuracy of **97.67% is below that baseline.** The model performs slightly
-*worse* than a constant prediction. Recall of 1.0000 and ROC-AUC of 1.0000 are artifacts
-of there being two negative examples, not evidence of discrimination.
+| | Merged frame | Frame `evaluation.py` scores |
+|---|---|---|
+| n | 154 | 86 |
+| positives / negatives | 152 / 2 | 84 / 2 |
+| always-predict-"focused" | 0.9870 | **0.9767** |
+| reported accuracy | — | **0.9767** |
+
+> **The model scores exactly the majority-class baseline: 84/86 = 0.9767.**
+
+It is not slightly worse than a constant prediction — it *is* one. The committed
+confusion matrix (`phase1/plots/confusion_matrix.png`) shows this directly: the
+"Fatigued" prediction column is entirely zero. The model never once predicts fatigue,
+so it gets all 84 focused windows right and both fatigued windows wrong. Recall of
+1.0000 and ROC-AUC of 1.0000 follow mechanically from that, and are artifacts of
+having two negative examples rather than evidence of discrimination.
+
+An earlier version of this document compared the 0.9767 against the merged frame's
+0.9870 and concluded the model was "worse than a constant prediction." That was the
+same class of error it was written to expose — a number carried across two different
+sample sets. The corrected statement is stronger, not weaker.
 
 **2. There is no train/test split.** In `phase1/evaluation.py`,
 `x_test = df[SUPERVISED_MODEL_FEATURES]` is the same frame the model was fitted on. A

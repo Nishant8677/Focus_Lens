@@ -5,7 +5,12 @@
   "negatives": 2,
   "majority_class_accuracy": 0.987,
   "reported_accuracy_in_benchmark_report": 0.9767,
-  "reported_beats_baseline": false,
+  "scored_frame": {
+    "n": 86,
+    "positives": 84,
+    "negatives": 2,
+    "majority_class_accuracy": 0.9767
+  },
   "window_level_correlations": {
     "focus_score": -0.1519,
     "focus_score_smooth": -0.1572,

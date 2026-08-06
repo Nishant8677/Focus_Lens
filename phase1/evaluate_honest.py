@@ -6,8 +6,9 @@ script output but they do not measure model performance:
 
   1. NO TRAIN/TEST SPLIT — `x_test` is the frame the model was fitted on.
   2. DEGENERATE CLASSES — binarising self_report_focus at >=3 gives 152 positives and
-     2 negatives over 154 windows. Always predicting "focused" scores 98.7%, which is
-     HIGHER than the 97.67% reported.
+     2 negatives over 154 merged windows. On the smaller frame evaluation.py actually
+     scores (84 positives, 2 negatives), always predicting "focused" scores 0.9767 —
+     exactly the reported accuracy. The model IS the constant classifier.
   3. SILENT FALLBACK — evaluation.py scores hardcoded dummy arrays when len(df) < 5.
 
 This script reports only what the data supports. Requires pandas + numpy; scikit-learn is
@@ -24,6 +25,40 @@ import pandas as pd
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data")
+
+
+def scored_frame_baseline() -> dict | None:
+    """Majority-class baseline on the frame `evaluation.py` actually scored.
+
+    This matters, and getting it wrong was the original sin of this script. The
+    0.9767 in benchmark_report.md was computed on evaluation.py's own frame,
+    which is smaller than the merged set below because it drops rows the model
+    features cannot be built from. Comparing 0.9767 against the *merged* set's
+    baseline compares two different samples and produced the false claim that
+    the model scored "below baseline".
+
+    Returns None if evaluation.py cannot be imported, so this script keeps
+    working on a pandas + numpy install.
+    """
+    try:
+        from evaluation import DATA_DIR, _supervised_training_frame
+    except Exception:
+        return None
+
+    df = _supervised_training_frame(
+        os.path.join(DATA_DIR, "window_metrics.csv"),
+        os.path.join(DATA_DIR, "self_reports.csv"),
+    )
+    if df.empty:
+        return None
+
+    y = (df["self_report_focus"].astype(float).clip(1, 5) >= 3).astype(int)
+    return {
+        "n": len(df),
+        "positives": int(y.sum()),
+        "negatives": int((1 - y).sum()),
+        "majority_class_accuracy": round(float(max(y.mean(), 1 - y.mean())), 4),
+    }
 
 
 def main() -> None:
@@ -45,8 +80,30 @@ def main() -> None:
     print(f"  binarised (>=3)          : positives={pos}  negatives={neg}")
     print()
     print(f"  MAJORITY-CLASS ACCURACY  : {majority:.4f}")
-    print("  (a model that always predicts 'focused' scores this)")
-    print(f"  reported in benchmark_report.md : 0.9767  ->  {'BELOW' if 0.9767 < majority else 'above'} baseline")
+    print("  (a model that always predicts 'focused' scores this, on THIS frame)")
+
+    scored = scored_frame_baseline()
+    print()
+    print("-" * 66)
+    print("LIKE-FOR-LIKE: the frame evaluation.py actually scored")
+    print("-" * 66)
+    if scored is None:
+        print("  evaluation.py not importable; skipping. The 0.9767 in")
+        print("  benchmark_report.md was NOT computed on the frame above, so do not")
+        print("  compare it against that baseline.")
+    else:
+        print(f"  n                        : {scored['n']}  "
+              f"(positives={scored['positives']}, negatives={scored['negatives']})")
+        print(f"  majority-class baseline  : {scored['majority_class_accuracy']:.4f}")
+        print("  reported in benchmark_report.md : 0.9767")
+        delta = 0.9767 - scored["majority_class_accuracy"]
+        if abs(delta) < 5e-4:
+            print("  ->  the model MATCHES the constant classifier exactly.")
+            print("      It is not worse than always guessing 'focused'; it IS that,")
+            print("      which the confusion matrix confirms -- it never predicts")
+            print("      'Fatigued' for any window.")
+        else:
+            print(f"  ->  {'above' if delta > 0 else 'below'} baseline by {abs(delta):.4f}")
 
     print()
     print("=" * 66)
@@ -87,7 +144,9 @@ def main() -> None:
         "negatives": neg,
         "majority_class_accuracy": round(float(majority), 4),
         "reported_accuracy_in_benchmark_report": 0.9767,
-        "reported_beats_baseline": bool(0.9767 > majority),
+        # Compared against the frame evaluation.py actually scored, not against
+        # the merged set above -- those are different samples.
+        "scored_frame": scored,
         "window_level_correlations": corrs,
         "session_level_correlation": session_corr,
         "note": "Supersedes the Evaluation Metrics table in benchmark_report.md.",
