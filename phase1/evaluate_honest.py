@@ -131,7 +131,9 @@ def main() -> None:
     print("=" * 66)
     if neg < 5:
         print(f"  Only {neg} negative example(s). No classification metric computed on this")
-        print("  dataset is interpretable — accuracy, recall and ROC-AUC describe the label")
+        # ASCII in printed output: when stdout is a pipe rather than a console,
+        # Windows encodes it as cp1252 and an em dash mangles or raises.
+        print("  dataset is interpretable: accuracy, recall and ROC-AUC describe the label")
         print("  distribution, not the model.")
     print("  Window-level correlation is near zero or slightly negative. There is no")
     print("  demonstrated signal. Report the pipeline engineering and the null result;")
